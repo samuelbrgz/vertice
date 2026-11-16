@@ -16,5 +16,6 @@ public interface EquipeRepository {
     public void salvarEquipe(Equipe e) throws SQLException;
     public List<Equipe> listarEquipes() throws SQLException;
     public void excluirEquipe(int id) throws SQLException;
+    public void editarEquipe(Equipe e) throws SQLException;
 
 }

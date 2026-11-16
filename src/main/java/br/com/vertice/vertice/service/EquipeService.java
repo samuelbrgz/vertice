@@ -48,7 +48,7 @@ public class EquipeService {
         }
         return listaEdto;
     }
-     public void excluirEquipe(int id) throws NegocioException{
+    public void excluirEquipe(int id) throws NegocioException{
          try {
              repository.excluirEquipe(id);
          } catch (SQLException erro) {
@@ -57,5 +57,16 @@ public class EquipeService {
             }
             throw new NegocioException("Não foi possível excluir a equipe.", erro);
         }
+     }
+     public void editarEquipe(EquipeDTO e) throws NegocioException{
+         Equipe eq;
+         try {
+            eq = new Equipe(e.getNomeEquipe(), e.getSigla(), e.getId());
+             repository.editarEquipe(eq);
+         } catch (IllegalArgumentException erro){
+             throw new NegocioException(erro.getMessage(), erro);
+         } catch(SQLException erro){
+             throw new NegocioException("Não foi possível editar a equipe.", erro);
+         }
      }
 }

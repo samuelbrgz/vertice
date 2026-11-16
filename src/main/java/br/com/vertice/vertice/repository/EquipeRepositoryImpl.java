@@ -57,4 +57,20 @@ public class EquipeRepositoryImpl implements EquipeRepository {
              comando.executeUpdate();
          }
      }
+     @Override
+     public void editarEquipe(Equipe e) throws SQLException{
+         String sql = "UPDATE equipe SET nome = ?, sigla = ? WHERE id = ?";
+          try(Connection conexao = ConnectionFactory.getConnection(); PreparedStatement atualizaEquipe = conexao.prepareStatement(sql)){
+            
+                
+                atualizaEquipe.setString(1, e.getNome());
+                atualizaEquipe.setString(2, e.getSigla());
+                atualizaEquipe.setInt(3, e.getId());
+            
+
+                atualizaEquipe.executeUpdate();
+  
+            
+         }
+     }
 }

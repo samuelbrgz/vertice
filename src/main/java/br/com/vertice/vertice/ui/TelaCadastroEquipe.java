@@ -16,7 +16,7 @@ import java.util.List;
  * @author samuelborges
  */
 public class TelaCadastroEquipe extends javax.swing.JFrame {
-    
+    int idEmEdicao = 0;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastroEquipe.class.getName());
     private void carregarTabela(){
@@ -58,10 +58,11 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         txtSigla = new javax.swing.JTextField();
-        btnCadastrarEquipe = new javax.swing.JButton();
+        btnSalvarEquipe = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabela = new javax.swing.JTable();
-        btnExcluir = new javax.swing.JButton();
+        btnExcluirEquipe = new javax.swing.JButton();
+        btnEditarEquipe = new javax.swing.JButton();
 
         jButton1.setText("Cadastrar Equipe");
 
@@ -75,8 +76,8 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
 
         txtSigla.addActionListener(this::txtSiglaActionPerformed);
 
-        btnCadastrarEquipe.setText("Cadastrar");
-        btnCadastrarEquipe.addActionListener(this::btnCadastrarEquipeActionPerformed);
+        btnSalvarEquipe.setText("Salvar");
+        btnSalvarEquipe.addActionListener(this::btnSalvarEquipeActionPerformed);
 
         tabela.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -99,8 +100,11 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tabela);
 
-        btnExcluir.setText("Excluir");
-        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
+        btnExcluirEquipe.setText("Excluir");
+        btnExcluirEquipe.addActionListener(this::btnExcluirEquipeActionPerformed);
+
+        btnEditarEquipe.setText("Editar");
+        btnEditarEquipe.addActionListener(this::btnEditarEquipeActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -124,8 +128,11 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
                         .addGap(138, 138, 138)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 413, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnCadastrarEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnEditarEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnExcluirEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(btnSalvarEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(104, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -142,11 +149,13 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtSigla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnCadastrarEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSalvarEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnExcluir)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnExcluirEquipe)
+                    .addComponent(btnEditarEquipe))
                 .addGap(166, 166, 166))
         );
 
@@ -157,7 +166,7 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSiglaActionPerformed
 
-    private void btnCadastrarEquipeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarEquipeActionPerformed
+    private void btnSalvarEquipeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarEquipeActionPerformed
         String equipe = txtEquipe.getText();
         String sigla = txtSigla.getText();
 
@@ -173,6 +182,23 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "[ERRO]: Sigla deve ter 3 caracteres.");
             return;
         }
+        if(idEmEdicao > 0){
+            try {
+            EquipeDTO edto = new EquipeDTO(equipe, sigla, idEmEdicao);
+            EquipeService esrv = new EquipeService();
+            esrv.editarEquipe(edto);
+            JOptionPane.showMessageDialog(rootPane, "Equipe editada com sucesso.");
+            carregarTabela();
+            idEmEdicao = 0;
+            
+            
+            txtEquipe.setText("");
+            txtSigla.setText("");
+            return;
+            } catch (NegocioException erro) {
+                JOptionPane.showMessageDialog(rootPane, "[ERRO]: " + erro.getMessage());
+            }
+        }
 
         try {
             EquipeDTO edto = new EquipeDTO(equipe, sigla);
@@ -183,10 +209,11 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
         } catch (NegocioException erro) {
             JOptionPane.showMessageDialog(rootPane, "[ERRO]: " + erro.getMessage());
         }
+        txtEquipe.setText("");
+        txtSigla.setText("");
+    }//GEN-LAST:event_btnSalvarEquipeActionPerformed
 
-    }//GEN-LAST:event_btnCadastrarEquipeActionPerformed
-
-    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+    private void btnExcluirEquipeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirEquipeActionPerformed
         int linha = tabela.getSelectedRow();
         
         if(linha == -1){
@@ -208,7 +235,21 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
         } catch(NegocioException erro){
             JOptionPane.showMessageDialog(rootPane, "[ERRO]: " + erro.getMessage());
         }
-    }//GEN-LAST:event_btnExcluirActionPerformed
+    }//GEN-LAST:event_btnExcluirEquipeActionPerformed
+
+    private void btnEditarEquipeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarEquipeActionPerformed
+        int linha = tabela.getSelectedRow();
+        
+        if(linha == -1){
+            JOptionPane.showMessageDialog(rootPane, "[ERRO]: Selecione uma linha");
+            return;
+        }
+        
+        idEmEdicao = Integer.parseInt(tabela.getValueAt(linha, 0).toString());
+        txtEquipe.setText(tabela.getValueAt(linha, 1).toString());
+        txtSigla.setText(tabela.getValueAt(linha, 2).toString());
+        
+    }//GEN-LAST:event_btnEditarEquipeActionPerformed
 
     /**
      * @param args the command line arguments
@@ -236,8 +277,9 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCadastrarEquipe;
-    private javax.swing.JButton btnExcluir;
+    private javax.swing.JButton btnEditarEquipe;
+    private javax.swing.JButton btnExcluirEquipe;
+    private javax.swing.JButton btnSalvarEquipe;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
