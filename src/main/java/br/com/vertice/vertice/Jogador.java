@@ -41,7 +41,7 @@ public class Jogador {
         if(nome == null || nome.isBlank()){
             throw new IllegalArgumentException("Nome invalido");
         }
-        if(nomeEquipe == null || nome.isBlank()){
+        if(nomeEquipe == null || nomeEquipe.isBlank()){
             throw new IllegalArgumentException("Nome de equipe invalido");
         }
         if(equipeId < 0 || equipeId == 0){

@@ -98,6 +98,7 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tabela.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(tabela);
 
         btnExcluirEquipe.setText("Excluir");

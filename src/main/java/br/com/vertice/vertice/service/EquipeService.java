@@ -15,6 +15,8 @@ public class EquipeService {
     private static final String VIOLACAO_CHAVE_ESTRANGEIRA = "23503";
 
     private final EquipeRepository repository = new EquipeRepositoryImpl();
+    
+
 
     public void cadastrarEquipe(EquipeDTO e) throws NegocioException {
         Equipe eq;
@@ -66,7 +68,10 @@ public class EquipeService {
          } catch (IllegalArgumentException erro){
              throw new NegocioException(erro.getMessage(), erro);
          } catch(SQLException erro){
-             throw new NegocioException("Não foi possível editar a equipe.", erro);
+            if (VIOLACAO_UNIQUE.equals(erro.getSQLState())) {
+                throw new NegocioException("Já existe uma equipe com esse nome ou sigla.", erro);
+            }
+            throw new NegocioException("Não foi possível cadastrar a equipe.", erro);
          }
      }
 }

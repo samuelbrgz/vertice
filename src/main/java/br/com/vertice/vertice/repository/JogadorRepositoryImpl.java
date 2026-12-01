@@ -41,7 +41,7 @@ public class JogadorRepositoryImpl implements JogadorRepository {
          String sql = "SELECT jogador.id, jogador.nome, jogador.equipe_id, equipe.nome AS nome_equipe\n"
                  + "FROM jogador\n"
                  + "JOIN equipe ON jogador.equipe_id = equipe.id\n"
-                 + "ORDER BY jogador.nome";
+                 + "ORDER BY equipe.nome, jogador.nome";
          
          List<Jogador> jogadores = new ArrayList<>();
          
@@ -84,6 +84,19 @@ public class JogadorRepositoryImpl implements JogadorRepository {
   
             
          }
+    }
+    
+    @Override
+    public int contarJogadoresDaEquipe(int equipeId) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM jogador WHERE equipe_id = ?";
+        try (Connection conexao = ConnectionFactory.getConnection(); PreparedStatement comando = conexao.prepareStatement(sql)) {
+
+            comando.setInt(1, equipeId);
+            try (ResultSet resultado = comando.executeQuery()) {
+                resultado.next();
+                return resultado.getInt(1);
+            }
+        }
     }
     
 }

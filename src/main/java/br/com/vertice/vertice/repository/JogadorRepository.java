@@ -17,5 +17,6 @@ public interface JogadorRepository {
     public List<Jogador> listarJogadores() throws SQLException;
     public void excluirJogador(int id) throws SQLException;
     public void editarJogador(Jogador j) throws SQLException;
+    int contarJogadoresDaEquipe(int equipeId) throws SQLException;
 
 }

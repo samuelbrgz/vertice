@@ -4,18 +4,59 @@
  */
 package br.com.vertice.vertice.ui;
 
+import br.com.vertice.vertice.dto.EquipeDTO;
+import br.com.vertice.vertice.dto.JogadorDTO;
+import br.com.vertice.vertice.exception.NegocioException;
+import br.com.vertice.vertice.service.EquipeService;
+import br.com.vertice.vertice.service.JogadorService;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author samuelborges
  */
 public class TelaCadastroJogador extends javax.swing.JPanel {
+    int idEmEdicao = 0;
 
-    /**
-     * Creates new form TelaCadastroJogador
-     */
+    public void CarregarEquipes(){
+        EquipeService esrv = new EquipeService();
+        
+        try{
+            
+           List<EquipeDTO>  equipes = esrv.listarEquipes();
+            for (EquipeDTO dto : equipes) {
+                cboxEquipe.addItem(dto);
+            }
+            
+        } catch (NegocioException erro){
+            JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
+        }
+        
+       
+    }
+    private void carregarTabela(){
+        DefaultTableModel modelo = (DefaultTableModel) tabela.getModel();
+        modelo.setRowCount(0);
+        
+        try{
+            JogadorService jsrvc = new JogadorService();
+            List<JogadorDTO> jdto = jsrvc.listarJogadores();
+            for(JogadorDTO jogador : jdto){
+                modelo.addRow(new Object[]{jogador.getId(), jogador.getNome(), jogador.getNomeEquipe()});
+            }
+        } catch(NegocioException erro){
+            JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
+        }
+    }
+    
     public TelaCadastroJogador() {
         initComponents();
+        CarregarEquipes();
+        carregarTabela();
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -26,19 +67,268 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jTextField1 = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jList1 = new javax.swing.JList<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jList2 = new javax.swing.JList<>();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtNomeJogador = new javax.swing.JTextField();
+        cboxEquipe = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tabela = new javax.swing.JTable();
+        btnSalvarJogador = new javax.swing.JButton();
+        btnExcluirJogador = new javax.swing.JButton();
+        btnEditarJogador = new javax.swing.JButton();
+
+        jTextField1.setText("jTextField1");
+
+        jList1.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        jScrollPane1.setViewportView(jList1);
+
+        jList2.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        jScrollPane2.setViewportView(jList2);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(jTable1);
+
+        jButton1.setText("jButton1");
+
+        jLabel1.setText("Cadastro Jogador");
+
+        jLabel2.setText("Nickname:");
+
+        txtNomeJogador.addActionListener(this::txtNomeJogadorActionPerformed);
+
+        cboxEquipe.addActionListener(this::cboxEquipeActionPerformed);
+
+        jLabel3.setText("Equipe:");
+
+        tabela.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "id", "Nickname", "Equipe"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tabela.getTableHeader().setReorderingAllowed(false);
+        jScrollPane4.setViewportView(tabela);
+        if (tabela.getColumnModel().getColumnCount() > 0) {
+            tabela.getColumnModel().getColumn(0).setResizable(false);
+            tabela.getColumnModel().getColumn(1).setResizable(false);
+            tabela.getColumnModel().getColumn(2).setResizable(false);
+        }
+
+        btnSalvarJogador.setText("Salvar");
+        btnSalvarJogador.addActionListener(this::btnSalvarJogadorActionPerformed);
+
+        btnExcluirJogador.setText("Excluir");
+        btnExcluirJogador.addActionListener(this::btnExcluirJogadorActionPerformed);
+
+        btnEditarJogador.setText("Editar");
+        btnEditarJogador.addActionListener(this::btnEditarJogadorActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(249, 249, 249)
+                        .addComponent(jLabel1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnEditarJogador)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnExcluirJogador)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnSalvarJogador))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel3))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(cboxEquipe, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(txtNomeJogador)
+                                    .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 399, Short.MAX_VALUE))))))
+                .addContainerGap(97, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNomeJogador, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cboxEquipe, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSalvarJogador)
+                    .addComponent(btnExcluirJogador)
+                    .addComponent(btnEditarJogador))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 347, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(57, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void txtNomeJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNomeJogadorActionPerformed
+    }//GEN-LAST:event_txtNomeJogadorActionPerformed
+
+    private void cboxEquipeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboxEquipeActionPerformed
+        
+    }//GEN-LAST:event_cboxEquipeActionPerformed
+
+    private void btnSalvarJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarJogadorActionPerformed
+        String nomeJogador = txtNomeJogador.getText();
+        EquipeDTO equipe = (EquipeDTO) cboxEquipe.getSelectedItem();
+        
+        if(nomeJogador.isBlank()){
+            JOptionPane.showMessageDialog(this, "[ERRO]: Nickname inválido.");
+            return;
+        }
+        if(equipe == null){
+            JOptionPane.showMessageDialog(this, "[ERRO]: Selecione uma equipe.");
+            return;
+        }
+        if(idEmEdicao > 0){
+            try {
+            System.out.println("ID em edição: " + idEmEdicao);
+            JogadorDTO jdto = new JogadorDTO(idEmEdicao, nomeJogador, equipe.getId());
+            JogadorService jsrv = new JogadorService();
+            jsrv.editarJogador(jdto);
+            JOptionPane.showMessageDialog(this, "Jogador editado com sucesso.");
+            carregarTabela();
+            idEmEdicao = 0;
+            
+            
+            txtNomeJogador.setText("");
+            cboxEquipe.setSelectedIndex(-1);
+            return;
+            } catch (NegocioException erro) {
+                JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
+                return;
+            }
+        }
+        
+        JogadorService jsrv = new JogadorService();
+        JogadorDTO jdto = new JogadorDTO(nomeJogador, equipe.getId());
+        try {
+            jsrv.cadastrarJogador(jdto);
+            JOptionPane.showMessageDialog(this, "Jogador adicionado com sucesso.");
+            txtNomeJogador.setText("");
+            cboxEquipe.setSelectedIndex(-1);
+            carregarTabela();
+
+        } catch (NegocioException erro){
+            JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
+        }
+       
+       
+    }//GEN-LAST:event_btnSalvarJogadorActionPerformed
+
+    private void btnEditarJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJogadorActionPerformed
+        int linha = tabela.getSelectedRow();
+        
+        if(linha == -1){
+            JOptionPane.showMessageDialog(this, "[ERRO]: Selecione uma linha");
+            return;
+        }
+        
+        idEmEdicao = Integer.parseInt(tabela.getValueAt(linha, 0).toString());
+        txtNomeJogador.setText(tabela.getValueAt(linha, 1).toString());
+        cboxEquipe.setSelectedIndex(-1);
+        
+    }//GEN-LAST:event_btnEditarJogadorActionPerformed
+
+    private void btnExcluirJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirJogadorActionPerformed
+        int linha = tabela.getSelectedRow();
+
+        if (linha == -1) {
+            JOptionPane.showMessageDialog(this, "[ERRO]: Selecione uma linha");
+            return;
+        }
+
+        int id = Integer.parseInt(tabela.getValueAt(linha, 0).toString());
+        int resposta = JOptionPane.showConfirmDialog(this, "Confirmar a exclusão?", "Confirmar", JOptionPane.YES_NO_OPTION);
+
+        if (resposta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            JogadorService jsrv = new JogadorService();
+            jsrv.excluirJogador(id);
+            carregarTabela();
+        } catch (NegocioException erro) {
+            JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
+            
+        }
+    }//GEN-LAST:event_btnExcluirJogadorActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEditarJogador;
+    private javax.swing.JButton btnExcluirJogador;
+    private javax.swing.JButton btnSalvarJogador;
+    private javax.swing.JComboBox<EquipeDTO> cboxEquipe;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JList<String> jList1;
+    private javax.swing.JList<String> jList2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tabela;
+    private javax.swing.JTextField txtNomeJogador;
     // End of variables declaration//GEN-END:variables
 }
