@@ -225,6 +225,7 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
 
     private void btnSalvarJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarJogadorActionPerformed
         String nomeJogador = txtNomeJogador.getText();
+        cboxEquipe.setEnabled(true);
         EquipeDTO equipe = (EquipeDTO) cboxEquipe.getSelectedItem();
         
         if(nomeJogador.isBlank()){
@@ -247,6 +248,7 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
             
             
             txtNomeJogador.setText("");
+            cboxEquipe.setEnabled(true);
             cboxEquipe.setSelectedIndex(-1);
             return;
             } catch (NegocioException erro) {
@@ -261,6 +263,7 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
             jsrv.cadastrarJogador(jdto);
             JOptionPane.showMessageDialog(this, "Jogador adicionado com sucesso.");
             txtNomeJogador.setText("");
+            cboxEquipe.setEnabled(true);
             cboxEquipe.setSelectedIndex(-1);
             carregarTabela();
 
@@ -273,15 +276,23 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
 
     private void btnEditarJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJogadorActionPerformed
         int linha = tabela.getSelectedRow();
+       
         
         if(linha == -1){
             JOptionPane.showMessageDialog(this, "[ERRO]: Selecione uma linha");
             return;
         }
-        
+        cboxEquipe.setEnabled(false);
         idEmEdicao = Integer.parseInt(tabela.getValueAt(linha, 0).toString());
         txtNomeJogador.setText(tabela.getValueAt(linha, 1).toString());
-        cboxEquipe.setSelectedIndex(-1);
+        
+        String nomeEquipe = tabela.getValueAt(linha, 2).toString();
+        for (int i = 0; i < cboxEquipe.getItemCount(); i++) {
+            if (cboxEquipe.getItemAt(i).toString().equals(nomeEquipe)) {
+                cboxEquipe.setSelectedIndex(i);
+                break;
+            }
+        }
         
     }//GEN-LAST:event_btnEditarJogadorActionPerformed
 
