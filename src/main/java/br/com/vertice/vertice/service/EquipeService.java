@@ -71,7 +71,7 @@ public class EquipeService {
             if (VIOLACAO_UNIQUE.equals(erro.getSQLState())) {
                 throw new NegocioException("Já existe uma equipe com esse nome ou sigla.", erro);
             }
-            throw new NegocioException("Não foi possível cadastrar a equipe.", erro);
+            throw new NegocioException("Não foi possível editar a equipe.", erro);
          }
      }
 }

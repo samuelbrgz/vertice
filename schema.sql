@@ -8,3 +8,22 @@ CREATE TABLE jogador (
 	nome VARCHAR(50) NOT NULL,
 	equipe_id INTEGER NOT NULL REFERENCES equipe(id)
 );
+CREATE TABLE torneio (
+	id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	nome VARCHAR(80) NOT NULL UNIQUE
+);
+CREATE TABLE inscricao (
+	id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	equipe_id INTEGER NOT NULL REFERENCES equipe(id),
+	torneio_id INTEGER NOT NULL REFERENCES torneio(id),
+	UNIQUE (equipe_id, torneio_id)
+);
+CREATE TABLE partida (
+	id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	torneio_id INTEGER NOT NULL REFERENCES torneio(id),
+	equipe1_id INTEGER NOT NULL REFERENCES equipe(id),
+	equipe2_id INTEGER NOT NULL REFERENCES equipe(id),
+	placar_equipe1 INTEGER NOT NULL DEFAULT 0 CHECK (placar_equipe1 >= 0),
+	placar_equipe2 INTEGER NOT NULL DEFAULT 0 CHECK (placar_equipe2 >= 0),
+	CHECK (equipe1_id <> equipe2_id)
+);
