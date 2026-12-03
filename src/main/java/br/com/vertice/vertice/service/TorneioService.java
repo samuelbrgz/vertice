@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.com.vertice.vertice.service;
 
 import br.com.vertice.vertice.Torneio;
@@ -13,10 +9,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author samuelborges
- */
 public class TorneioService {
     private static final String VIOLACAO_UNIQUE = "23505";
     private static final String VIOLACAO_CHAVE_ESTRANGEIRA = "23503";
