@@ -12,7 +12,6 @@ Projeto desenvolvido para a disciplina de Programação Orientada a Objetos da U
 - CRUD de inscrições.
 - CRUD de resultados.
 - Registro de placares e definição do campeão.
-- Controle do limite de seis jogadores por equipe.
 
 ## Tecnologias
 
