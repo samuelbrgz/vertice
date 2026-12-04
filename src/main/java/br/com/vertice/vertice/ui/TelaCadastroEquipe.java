@@ -197,6 +197,7 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
             return;
             } catch (NegocioException erro) {
                 JOptionPane.showMessageDialog(rootPane, "[ERRO]: " + erro.getMessage());
+                return;
             }
         }
 
