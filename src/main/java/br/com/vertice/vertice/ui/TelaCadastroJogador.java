@@ -221,7 +221,6 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
 
     private void btnSalvarJogadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarJogadorActionPerformed
         String nomeJogador = txtNomeJogador.getText();
-        cboxEquipe.setEnabled(true);
         EquipeDTO equipe = (EquipeDTO) cboxEquipe.getSelectedItem();
         
         if(nomeJogador.isBlank()){

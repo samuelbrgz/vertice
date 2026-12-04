@@ -25,6 +25,10 @@ CREATE TABLE resultado (
 	equipe2_id INTEGER NOT NULL REFERENCES equipe(id),
 	placar_equipe1 INTEGER NOT NULL CHECK (placar_equipe1 >= 0),
 	placar_equipe2 INTEGER NOT NULL CHECK (placar_equipe2 >= 0),
-	CHECK (equipe1_id <> equipe2_id),
+	FOREIGN KEY (equipe1_id, torneio_id)
+        REFERENCES inscricao(equipe_id, torneio_id),
+        FOREIGN KEY (equipe2_id, torneio_id)
+        REFERENCES inscricao(equipe_id, torneio_id)
+        CHECK (equipe1_id <> equipe2_id),
 	CHECK (placar_equipe1 <> placar_equipe2)
 );
