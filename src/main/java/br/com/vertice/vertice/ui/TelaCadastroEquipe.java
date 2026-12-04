@@ -207,11 +207,11 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
             esrv.cadastrarEquipe(edto);
             JOptionPane.showMessageDialog(rootPane, "Equipe cadastrada com sucesso.");
             carregarTabela();
+            txtEquipe.setText("");
+            txtSigla.setText("");
         } catch (NegocioException erro) {
             JOptionPane.showMessageDialog(rootPane, "[ERRO]: " + erro.getMessage());
         }
-        txtEquipe.setText("");
-        txtSigla.setText("");
     }//GEN-LAST:event_btnSalvarEquipeActionPerformed
 
     private void btnExcluirEquipeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirEquipeActionPerformed
@@ -233,6 +233,9 @@ public class TelaCadastroEquipe extends javax.swing.JFrame {
             EquipeService esrv = new EquipeService();
             esrv.excluirEquipe(id);
             carregarTabela();
+            idEmEdicao = 0;
+            txtEquipe.setText("");
+            txtSigla.setText("");
         } catch(NegocioException erro){
             JOptionPane.showMessageDialog(rootPane, "[ERRO]: " + erro.getMessage());
         }

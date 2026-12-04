@@ -55,7 +55,7 @@ public class EquipeService {
              repository.excluirEquipe(id);
          } catch (SQLException erro) {
             if (VIOLACAO_CHAVE_ESTRANGEIRA.equals(erro.getSQLState())) {
-                throw new NegocioException("Não é possivel excluir equipe que possui jogadores.", erro);
+                throw new NegocioException("Não é possivel excluir equipe que possui jogadores, inscrições ou resultados.", erro);
             }
             throw new NegocioException("Não foi possível excluir a equipe.", erro);
         }

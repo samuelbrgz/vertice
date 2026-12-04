@@ -233,7 +233,6 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
         }
         if(idEmEdicao > 0){
             try {
-            System.out.println("ID em edição: " + idEmEdicao);
             JogadorDTO jdto = new JogadorDTO(idEmEdicao, nomeJogador, equipe.getId());
             JogadorService jsrv = new JogadorService();
             jsrv.editarJogador(jdto);
@@ -310,6 +309,10 @@ public class TelaCadastroJogador extends javax.swing.JPanel {
             JogadorService jsrv = new JogadorService();
             jsrv.excluirJogador(id);
             carregarTabela();
+            idEmEdicao = 0;
+            txtNomeJogador.setText("");
+            cboxEquipe.setSelectedIndex(-1);
+            cboxEquipe.setEnabled(true);
         } catch (NegocioException erro) {
             JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
             

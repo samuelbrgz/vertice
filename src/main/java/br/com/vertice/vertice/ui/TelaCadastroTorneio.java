@@ -209,6 +209,8 @@ public class TelaCadastroTorneio extends javax.swing.JPanel {
             TorneioService tsrv = new TorneioService();
             tsrv.excluirTorneio(id);
             carregarTabela();
+            idEmEdicao = 0;
+            txtNomeTorneio.setText("");
         }catch(NegocioException erro){
             JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
         };

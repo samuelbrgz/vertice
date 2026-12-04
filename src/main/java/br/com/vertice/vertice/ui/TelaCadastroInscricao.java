@@ -263,6 +263,9 @@ public class TelaCadastroInscricao extends javax.swing.JPanel {
             InscricaoService isrv = new InscricaoService();
             isrv.excluirInscricao(id);
             carregarTabela();
+            idEmEdicao = 0;
+            cboxTorneio.setSelectedIndex(-1);
+            cboxEquipe.setSelectedIndex(-1);
         } catch (NegocioException erro) {
             JOptionPane.showMessageDialog(this, "[ERRO]: " + erro.getMessage());
         }

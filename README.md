@@ -15,7 +15,7 @@ Projeto desenvolvido para a disciplina de Programação Orientada a Objetos da U
 
 ## Tecnologias
 
-- Java 26
+- Java 21
 - Java Swing
 - Apache NetBeans
 - Maven
@@ -35,7 +35,7 @@ A comunicação entre a interface e o Service é realizada por meio de DTOs.
 
 ## Como executar
 
-**Pré-requisitos:** JDK 26, NetBeans, Maven e Docker.
+**Pré-requisitos:** JDK 21 ou superior, NetBeans, Maven e Docker.
 
 ### 1. Criar o container PostgreSQL
 
